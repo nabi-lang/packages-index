@@ -1,0 +1,1 @@
+Package { name: "log", version: "0.1.0", deps: [], source: Dep::git("https://github.com/nabi-lang/log", rev: "3598fc1b26c7478c94b5703ea718416a65c75c34"), tree: "35593f370587e2da3445f3864620cd10e83eefc4", archive: "55241997bb98df0b6cae2c2ef28bfaa61d761fa8018c3f089f31f3efc06851be", yanked: false, nabi_version: "0.1.13", official: true }
