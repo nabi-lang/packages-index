@@ -1,0 +1,1 @@
+Package { name: "yaml", version: "0.1.0", deps: [], source: Dep::git("https://github.com/nabi-lang/yaml", rev: "df0aaa46757556b25ab303c014b3f7aed246c7e2"), tree: "20f9a44f5366b64ffca0965718d2883782f73475", archive: "913c274900d2f4b76550666fdb4f5742ee78f635ff764336f9e761d4564ed362", yanked: false, nabi_version: "0.1.13", official: true }
