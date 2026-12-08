@@ -1,0 +1,1 @@
+Package { name: "sqlite", version: "0.1.0", deps: [], source: Dep::git("https://github.com/nabi-lang/sqlite", rev: "dbd6d12b071f6f6a805193247a3e16ede18aba7a"), tree: "2b96ca1b405680e1a9aa5155e95f43a0b4872385", archive: "703ae8a035d3b50fd27022a980497ce6b5d0e410960ae0def10046708d49a49e", yanked: false, nabi_version: "0.1.14", official: true }
