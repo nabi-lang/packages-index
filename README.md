@@ -36,19 +36,19 @@ One file per package, one line per version (publish order, oldest first). Each l
 Package { name: "geom", version: "0.3.1", deps: [{ name: "num", req: "^1.2", kind: "normal" }], source: Dep::git("https://github.com/someone/geom", rev: "4f0c2a9e1b7d3c58a6e09f21d4b8c7a3e5f60123"), tree: "9a1e7c3b5d2f4a6081c9e3b7d5f2a4c6e8b0d1f3", archive: "5c1f0e9d8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c3d2e1f0a9b8c7d6e5f4a3b2c1d", yanked: false, nabi_version: "0.1.0" }
 ```
 
-| Field    | Meaning |
-|----------|---------|
-| `name`   | Lowercase `[a-z0-9_-]+`, starting with a letter, at most 64 characters; used in code with `-` as `_` |
-| `version` | Semver (`major.minor.patch[-pre][+build]`) |
-| `deps`   | Dependencies: `name`, `req`, `kind` (`normal`, `dev` or `native`), and where needed `registry`, `optional`, `features`, `default_features`, `package` (the package a renamed dependency names) and `target` (a triple or `cfg(..)`); `[]` if none |
-| `source` | `Dep::git("<url>", rev: "<40-char commit>")`: an https address on a public host (no IP address, port or user name), the commit on a branch or tag of that repository; repo root is the package |
-| `tree`   | Git tree hash of that commit (40 hex digits, as `rev`); `nabi` compares it after checkout |
-| `archive` | Written by the registry, never sent by `nabi publish`: SHA-256 (lowercase hex) of the source archive it keeps (`git archive` of the commit, paths under `<name>-<version>/`); `nabi` refuses a download that does not match |
-| `yanked` | If `true`, new resolutions skip it (pinned versions in `nabi.lock` keep working) |
-| `features` | Optional, the manifest's features |
+| Field          | Meaning                                                                                                                                                                                                                                               |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`         | Lowercase `[a-z0-9_-]+`, starting with a letter, at most 64 characters; used in code with `-` as `_`                                                                                                                                                  |
+| `version`      | Semver (`major.minor.patch[-pre][+build]`)                                                                                                                                                                                                            |
+| `deps`         | Dependencies: `name`, `req`, `kind` (`normal`, `dev` or `native`), and where needed `registry`, `optional`, `features`, `default_features`, `package` (the package a renamed dependency names) and `target` (a triple or `cfg(..)`); `[]` if none     |
+| `source`       | `Dep::git("<url>", rev: "<40-char commit>")`: an https address on a public host (no IP address, port or user name), the commit on a branch or tag of that repository; repo root is the package                                                        |
+| `tree`         | Git tree hash of that commit (40 hex digits, as `rev`); `nabi` compares it after checkout                                                                                                                                                             |
+| `archive`      | Written by the registry, never sent by `nabi publish`: SHA-256 (lowercase hex) of the source archive it keeps (`git archive` of the commit, paths under `<name>-<version>/`); `nabi` refuses a download that does not match                           |
+| `yanked`       | If `true`, new resolutions skip it (pinned versions in `nabi.lock` keep working)                                                                                                                                                                      |
+| `features`     | Optional, the manifest's features                                                                                                                                                                                                                     |
 | `nabi_version` | The oldest toolchain that builds the version, `x.y.z` (the manifest's `nabi_version`); it admits that toolchain and the later ones of its series: `"0.1.3"` is nabi 0.1.3 to 0.1.x, `"1.4.2"` is 1.4.2 to 1.x. The registry refuses a line without it |
-| `links` | Optional, the native library the manifest links |
-| `official` | Optional, `true` on a version published from the nabi-lang organization; absent means `false` |
+| `links`        | Optional, the native library the manifest links                                                                                                                                                                                                       |
+| `official`     | Optional, `true` on a version published from the nabi-lang organization; absent means `false`                                                                                                                                                         |
 
 Fields come in the order above; optional ones are left out when unset. `official: true`, when present, is always the last field:
 
